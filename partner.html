@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart (5 Items) - Foodeliver</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@100..900&amp;display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #198754;
+            --dark-green: #0f5132;
+            --light-bg: #eef7e9;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+        }
+
+
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-family: "Catamaran", sans-serif;
+        }
+
+
+        h2,
+        h3,
+        h5 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        body,
+        html {
+            overflow-x: hidden;
+        }
+
+        /* ======================= */
+        /* --- Navbar Styling --- */
+        /* ======================= */
+
+        .navbar {
+            background-color: #e6f3d6 !important;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-green) !important;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            margin: 0 12px;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-green) !important;
+        }
+
+        /* Partner Button */
+        .btn-partner {
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-partner:hover {
+            background-color: var(--dark-green);
+            color: white;
+            box-shadow: 0 4px 10px rgba(25, 135, 84, 0.3);
+        }
+
+        /* Cart Icon */
+        .cart-icon-group {
+            position: relative;
+            margin-right: 25px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 1.3rem;
+        }
+
+        .badge-count {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: var(--primary-green);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid var(--light-bg);
+        }
+
+
+        .category-arrow {
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .dropdown.show .category-arrow {
+            transform: rotate(180deg);
+        }
+
+        .nav-link {
+            font-weight: 600;
+        }
+
+        .navbar-toggler[aria-expanded="true"] {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.1s ease-in-out;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        nav {
+            background-color: #e6f3d6;
+            z-index: 1030;
+        }
+
+        .offcanvas {
+            z-index: 1050 !important;
+        }
+
+
+        .category-arrow {
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .nav-link.show .category-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            border: none !important;
+            border-radius: 12px !important;
+            padding: 10px !important;
+            background-color: #ffffff;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1) !important;
+            margin-top: 15px !important;
+            animation: fadeInCheck 0.3s ease;
+        }
+
+        .dropdown-item {
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-weight: 500;
+            color: #555;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .dropdown-item:hover {
+            background-color: #e6f3d6;
+            color: #157347;
+            transform: translateX(5px);
+        }
+
+        /* Icons Group */
+        .icon-group a {
+            color: var(--text-dark);
+            font-size: 1.2rem;
+            margin-right: 20px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .icon-group a:hover {
+            color: var(--primary-green);
+        }
+
+        .badge-count {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: var(--primary-green);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid var(--light-bg);
+        }
+
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .cart-item {
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .item-details {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .qty-wrapper {
+                margin: 10px 0;
+            }
+
+            .item-price {
+                text-align: center;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Navbar Base Styling (From Cart Page) */
+        .navbar {
+            background-color: var(--light-bg);
+            padding: 15px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-green) !important;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+        }
+
+        a.btn-1.ms-lg-3.aos-init.aos-animate {
+            text-decoration: none;
+        }
+
+
+        /* ========================================= */
+        /* OFFCANVAS (MOBILE SIDEBAR) STYLING */
+        /* ========================================= */
+        @media (max-width: 991px) {
+            .offcanvas {
+                width: 280px !important;
+                /* Sidebar Width */
+                border-left: none;
+                box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .offcanvas-header {
+                background-color: var(--light-bg);
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .offcanvas-body {
+                padding: 20px;
+            }
+
+            /* Mobile Menu Items */
+            .navbar-nav {
+                margin-bottom: 20px;
+            }
+
+            .nav-item {
+                border-bottom: 1px solid #f0f0f0;
+                padding: 10px 0;
+            }
+
+            .nav-link {
+                font-size: 1.1rem;
+                /* Bigger text on mobile */
+                margin: 0;
+            }
+
+            /* Buttons inside Mobile Menu */
+            .mobile-actions {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                margin-top: 20px;
+            }
+
+            .btn-partner {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+
+        /* ======================= */
+        /* End navbar */
+        /* ======================= */
+
+
+
+
+        /* --- Hero Section --- */
+        .partner-hero {
+            background: linear-gradient(rgba(15, 81, 50, 0.85), rgba(15, 81, 50, 0.85)), url('https://source.unsplash.com/1600x600/?handshake,business');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0 100px 0;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: -50px;
+            /* Overlap effect */
+            margin-top: 97px;
+        }
+
+
+        /* --- Toggle Tabs (Switcher) --- */
+        .partner-tabs {
+            background: white;
+            padding: 10px;
+            border-radius: 50px;
+            display: inline-flex;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-pills .nav-link {
+            border-radius: 40px;
+            padding: 12px 40px;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-green);
+            color: white;
+            box-shadow: 0 4px 15px rgba(25, 135, 84, 0.4);
+        }
+
+        /* --- Main Content Card --- */
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        /* Form Styling */
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            background-color: #f9fafb;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-green);
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        /* Benefits Icons */
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: #d1e7dd;
+            color: var(--dark-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+
+
+
+
+        /* === Button code=== */
+
+        .btn-1 {
+            background-color: #198754;
+            border-radius: 50px;
+            padding: 12px 23px !important;
+            color: #fff !important;
+            border: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+
+        .btn-1 {
+            background-color: #198754;
+            border-radius: 50px;
+            padding: 15px 30px;
+            color: #fff !important;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Layers – hidden in normal state */
+        .btn-1::before,
+        .btn-1::after {
+            content: "";
+            position: absolute;
+            width: 140%;
+            height: 140%;
+            background: rgba(255, 255, 255, 0.18);
+            transform: rotate(45deg);
+            top: -160%;
+            left: -20%;
+            opacity: 0;
+            transition: all 0.6s ease;
+            pointer-events: none;
+        }
+
+        .btn-1::after {
+            background: rgba(255, 255, 255, 0.28);
+            top: 160%;
+        }
+
+        /* Hover */
+        .btn-1:hover {
+            background-color: #22a06b;
+            /* light green */
+            transform: translateY(-2px);
+
+
+        }
+
+        .btn-1:hover::before {
+            top: 120%;
+            opacity: 1;
+            transform: translateY(-2px);
+
+        }
+
+        .btn-1:hover::after {
+            top: -120%;
+            opacity: 1;
+            transform: translateY(-2px);
+
+        }
+
+        a.btn-1.ms-lg-3 {
+            text-decoration: none;
+        }
+
+        /* === End Button Code === */
+
+
+
+
+
+
+        /* =========================================
+           MAIN ANIMATION CSS 
+           ========================================= */
+
+        .wipe-hover-effect {
+            cursor: default;
+        }
+
+        .wipe-hover-effect span {
+            background-image: linear-gradient(to right, #ffffff 50%, #57856f 50%);
+            background-size: 200% 100%;
+            background-position: 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+            display: inline-block;
+
+            opacity: 0.3;
+
+            transition: opacity 0.3s;
+        }
+
+        .wipe-hover-effect.active span {
+            opacity: 1;
+            animation: wipeForward 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: calc(0.1s * var(--i));
+        }
+
+        @keyframes wipeForward {
+            from {
+                background-position: 100% 0;
+            }
+
+            to {
+                background-position: 0% 0;
+            }
+        }
+
+        .nav-item .active {
+            border-bottom: 1px solid #198222;
+            color: #198222 !important;
+
+        }
+
+
+
+
+
+
+
+
+
+
+        /* ==  footer == */
+
+        .footer-icons i {
+            background-color: #ecfbd8;
+            border-radius: 50%;
+            padding: 10px;
+        }
+
+        footer {
+            background-color: #212f24;
+        }
+
+        footer p {
+            font-size: 17px;
+            color: #ecfbd8;
+            font-weight: 600;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #ecfbd8;
+        }
+
+        footer h3 {
+            color: #ecfbd8;
+            ;
+        }
+
+        footer h2 {
+            color: #ecfbd8;
+            ;
+        }
+
+        .footer-end {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            width: 100%;
+            padding-bottom: 10px;
+        }
+
+
+
+        .icons-visa p {
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .icons-visa img {
+            width: 40px;
+            height: auto;
+            margin-left: 7px;
+
+        }
+
+
+
+        .icons-visa p {
+            margin: 0;
+        }
+
+        .footer-end p {
+            margin: 0;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: #0b4a2a;
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .blog-title-section {
+            background-color: #e6f3d6;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-top: 97px;
+        }
+
+        .blog-title-section h1 {
+            font-size: 50px;
+            font-weight: 800;
+            color: #0b4a2a;
+            border-bottom: 3px solid #0b4a2a;
+            display: inline-block;
+        }
+
+        .blog-title-section p {
+            font-size: 1.2rem;
+            color: #0b4a2a;
+            margin-top: 10px;
+        }
+
+        .nav-item .active {
+            border-bottom: 1px solid #198222;
+            color: white !important;
+        }
+
+        li.page-item {
+            padding-left: 40px;
+        }
+
+        .fw-800 {
+            font-weight: 800;
+        }
+
+
+
+
+        footer p a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease-in-out;
+            display: inline-block;
+        }
+
+        footer p a:hover {
+            color: #198754;
+            transform: translateX(10px);
+            font-weight: 600;
+        }
+
+        .footer-icons i {
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .footer-icons i:hover {
+            color: #198754;
+            transform: translateY(-5px) scale(1.2);
+            text-shadow: 0px 5px 15px rgba(25, 135, 84, 0.4);
+        }
+
+        .app-store-img img,
+        .google-app-icon img {
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .app-store-img img:hover,
+        .google-app-icon img:hover {
+            transform: translateY(-5px);
+        }
+
+        .icons-visa img {
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .icons-visa img:hover {
+            transform: scale(1.1);
+        }
+
+        .scanner-1 {
+            border: 5px solid white;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .scanner-1:hover {
+            transform: scale(1.1);
+            border-color: #198754;
+        }
+
+        /* == End  footer == */
+
+
+
+        /* =========================================
+           MAIN ANIMATION CSS 
+           ========================================= */
+
+        .wipe-hover-effect {
+            cursor: default;
+        }
+
+        .wipe-hover-effect span {
+            background-image: linear-gradient(to right, #ffffff 50%, #57856f 50%);
+            background-size: 200% 100%;
+            background-position: 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+            display: inline-block;
+
+            opacity: 0.3;
+
+            transition: opacity 0.3s;
+        }
+
+
+        .wipe-hover-effect.active span {
+            opacity: 1;
+            animation: wipeForward 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: calc(1.1s + (0.1s * var(--i)));
+        }
+
+        @keyframes wipeForward {
+            from {
+                background-position: 100% 0;
+            }
+
+            to {
+                background-position: 0% 0;
+            }
+        }
+
+
+        .page-header h1 {
+            border-bottom: solid 5px white;
+            display: inline-block;
+        }
+
+
+        /* ================ */
+        /* Preloader */
+        /* ================ */
+
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #eef7e9;
+            /* Light Green Background */
+            z-index: 99999;
+            /* Sabse upar */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        /* Content Center */
+        .loader-content {
+            text-align: center;
+        }
+
+        /* Bouncing Icon Animation */
+        .animate-bounce {
+            animation: bounce 2s infinite;
+            display: block;
+            margin: 0 auto;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Loading Dots Animation */
+        .loading-dots span {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: #198754;
+            /* Dark Green */
+            border-radius: 50%;
+            margin: 0 3px;
+            animation: dots 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dots span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        .loading-dots span:nth-child(3) {
+            animation-delay: 0s;
+        }
+
+        @keyframes dots {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        /* Hide Preloader Class */
+        .preloader-hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+
+        /* ================ */
+        /* End  Preloader */
+        /* ================ */
+
+
+
+        /* Scroll Top Button Styling */
+        #scrollTopBtn {
+            display: none;
+            /* Initially Hidden */
+            position: fixed;
+            /* Fixed position */
+            bottom: 30px;
+            /* Bottom se distance */
+            right: 30px;
+            /* Right se distance */
+            z-index: 99;
+            /* Sabse upar dikhe */
+            border: none;
+            outline: none;
+            background-color: #198754;
+            /* Primary Green */
+            color: white;
+            /* White Arrow */
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            /* Circle Shape */
+            font-size: 18px;
+            box-shadow: 0 4px 15px rgba(25, 135, 84, 0.4);
+            /* Green Shadow */
+            transition: all 0.3s ease-in-out;
+            /* Smooth Animation */
+            opacity: 0;
+            transform: translateY(20px);
+            /* Thoda neeche se aayega */
+        }
+
+        /* Jab button visible hoga tab ye class lagegi */
+        #scrollTopBtn.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            /* Apni jagah par */
+        }
+
+        /* Hover Effect */
+        #scrollTopBtn:hover {
+            background-color: #0f5132;
+            /* Darker Green */
+            transform: translateY(-5px);
+            /* Thoda upar uthega */
+            box-shadow: 0 6px 20px rgba(15, 81, 50, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= -->
+    <!--Preloder  -->
+    <!-- ================= -->
+
+
+    <div id="preloader">
+        <div class="loader-content">
+            <i class="fas fa-utensils fa-3x text-success mb-3 animate-bounce"></i>
+            <h2 class="fw-bold text-dark">Foodeliver</h2>
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= -->
+    <!-- End Preloder  -->
+    <!-- ================= -->
+
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+
+                <a class="navbar-brand" href="#">
+                    <img src="assets/images/logo.jpeg" alt="Logo" width="170px">
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+                    aria-labelledby="offcanvasNavbarLabel">
+
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title fw-bold text-success" id="offcanvasNavbarLabel">Menu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <div class="offcanvas-body">
+
+                        <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
+                            <li class="nav-item">
+                                <a class="nav-link " href="./index.html">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link " href="./about.html">About</a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link  d-flex align-items-center gap-1" href="#" role="button"
+                                    data-bs-toggle="dropdown">
+                                    Categories
+                                    <i class="ri-arrow-down-s-line category-arrow"></i>
+                                </a>
+                                <ul class="dropdown-menu border-0 shadow-sm">
+                                    <li><a class="dropdown-item" href="./food.html">Food</a></li>
+                                    <li><a class="dropdown-item" href="./vegetables.html">Vegetables</a></li>
+                                </ul>
+                            </li>
+
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="./blog.html">Blog</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="./contact.html">Contact</a>
+                            </li>
+                        </ul>
+
+                        <div class="d-flex align-items-center justify-content-center mobile-actions ">
+
+                            <div class="icon-group ">
+                                <a href="./cart.html" class="text-decoration-none ">
+                                    <i class="fas fa-shopping-bag "></i>
+                                    <span class="badge-count">5</span>
+                                </a>
+                                <a href="./login.html"><i class="far fa-user"></i></a>
+                            </div>
+
+                            <a href="#" class="btn-1 ms-lg-3" data-aos="zoom-in" data-aos-delay="400">Partner With
+                                Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <div class="partner-hero">
+        <div class="container">
+            <h1 class="display-4 fw-800 mb-3 wipe-hover-effect">Grow With Foodeliver</h1>
+            <p class="lead text-white-50 mb-5 wipe-hover-effect">Join thousands of restaurants and riders who trust us.
+            </p>
+
+            <div class="partner-tabs">
+                <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="pills-restaurant-tab" data-bs-toggle="pill"
+                            data-bs-target="#pills-restaurant" type="button" role="tab">
+                            <i class="fas fa-store me-2"></i> For Restaurants
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-rider-tab" data-bs-toggle="pill"
+                            data-bs-target="#pills-rider" type="button" role="tab">
+                            <i class="fas fa-motorcycle me-2"></i> For Riders
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                <div class="tab-content" id="pills-tabContent">
+
+                    <div class="tab-pane fade show active" id="pills-restaurant" role="tabpanel">
+                        <div class="content-card">
+                            <div class="row">
+                                <div class="col-lg-7 mb-4 mb-lg-0" data-aos="fade-right">
+                                    <h3 class="fw-bold mb-4 text-success">Register your Restaurant</h3>
+                                    <form>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Owner Name</label>
+                                                <input type="text" class="form-control" placeholder="John Doe">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Phone Number</label>
+                                                <input type="tel" class="form-control" placeholder="+91 98765...">
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Restaurant Name</label>
+                                            <input type="text" class="form-control" placeholder="Tasty Bites Cafe">
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">City</label>
+                                                <input type="text" class="form-control" placeholder="New Delhi">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Cuisine Type</label>
+                                                <select class="form-select">
+                                                    <option>Select Cuisine</option>
+                                                    <option>Fast Food</option>
+                                                    <option>Indian</option>
+                                                    <option>Chinese</option>
+                                                    <option>Bakery</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-submit mt-2">Submit Application</button>
+                                        <p class="text-muted small mt-3 text-center">By clicking submit, you agree to
+                                            our Terms & Conditions.</p>
+                                    </form>
+                                </div>
+
+                                <div class="col-lg-5 ps-lg-5 border-start" data-aos="fade-left">
+                                    <h4 class="fw-bold mb-4">Why Partner?</h4>
+
+                                    <div class="d-flex mb-4">
+                                        <div class="me-3"><i class="fas fa-chart-line text-success fs-3"></i></div>
+                                        <div>
+                                            <h6 class="fw-bold">Increase Revenue</h6>
+                                            <p class="small text-muted">Reach new customers and boost your sales by up
+                                                to 30%.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex mb-4">
+                                        <div class="me-3"><i class="fas fa-percentage text-success fs-3"></i></div>
+                                        <div>
+                                            <h6 class="fw-bold">0% Commission</h6>
+                                            <p class="small text-muted">Enjoy 0% commission for the first 30 days of
+                                                joining.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <div class="me-3"><i class="fas fa-mobile-alt text-success fs-3"></i></div>
+                                        <div>
+                                            <h6 class="fw-bold">Easy Management</h6>
+                                            <p class="small text-muted">Track orders and earnings with our dedicated
+                                                app.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-rider" role="tabpanel">
+                        <div class="content-card">
+                            <div class="row">
+                                <div class="col-lg-7 mb-4 mb-lg-0">
+                                    <h3 class="fw-bold mb-4 text-success">Join as Delivery Partner</h3>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Full Name</label>
+                                            <input type="text" class="form-control" placeholder="Enter Name">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" placeholder="+91 98765...">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">City</label>
+                                        <select class="form-select">
+                                            <option>Select City</option>
+                                            <option>Mumbai</option>
+                                            <option>Delhi</option>
+                                            <option>Bangalore</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Vehicle Type</label>
+                                        <div class="d-flex gap-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="vehicle" id="bike"
+                                                    checked>
+                                                <label class="form-check-label" for="bike">Bike</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="vehicle" id="cycle">
+                                                <label class="form-check-label" for="cycle">Bicycle</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="vehicle"
+                                                    id="scooter">
+                                                <label class="form-check-label" for="scooter">E-Scooter</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-submit mt-2">Start Earning</button>
+                                    </form>
+                                </div>
+
+                                <div class="col-lg-5 ps-lg-5 border-start">
+                                    <h4 class="fw-bold mb-4">Rider Benefits</h4>
+
+                                    <div class="d-flex mb-4">
+                                        <div class="me-3"><i class="fas fa-wallet text-success fs-3"></i></div>
+                                        <div>
+                                            <h6 class="fw-bold">Weekly Payments</h6>
+                                            <p class="small text-muted">Get your earnings directly in your bank account
+                                                every week.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex mb-4">
+                                        <div class="me-3"><i class="fas fa-clock text-success fs-3"></i></div>
+                                        <div>
+                                            <h6 class="fw-bold">Flexible Hours</h6>
+                                            <p class="small text-muted">Be your own boss. Choose when you want to work.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <div class="me-3"><i class="fas fa-shield-alt text-success fs-3"></i></div>
+                                        <div>
+                                            <h6 class="fw-bold">Insurance Support</h6>
+                                            <p class="small text-muted">Accidental insurance cover for all active
+                                                riders.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-section bg-white">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="stat-number">5000+</div>
+                    <p class="text-muted">Restaurant Partners</p>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="stat-number">10k+</div>
+                    <p class="text-muted">Happy Riders</p>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="stat-number">50+</div>
+                    <p class="text-muted">Cities Covered</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="height: 50px;"></div>
+
+    <!--Footer  -->
+
+    <footer class=" pt-5">
+        <div class="container ">
+            <div class="row">
+
+                <div class="  col-md-3 tc" data-aos="fade-right">
+                    <div class="footer-logo">
+                        <img src="assets/images/footer-logo.png" alt="" width="90%">
+                    </div>
+                    <p class="mt-3">Morbi augue ut dignissim ut nunc sed ispam sit .Quam diam molestie quam et arcu sed
+                        condimentum at.</p>
+                    <h3 class="fw800">Follow Us</h3>
+                    <div class="footer-icons mt-3">
+                        <i class="ri-facebook-fill"></i>
+                        <i class="ri-twitter-fill ms-3"></i>
+                        <i class="ri-instagram-fill ms-3"></i>
+                    </div>
+                </div>
+
+                <div class=" col-6 col-md-2 mt-4" data-aos="fade-up">
+                    <h3 class="fw800">Company </h3>
+                    <p class="mt-4"> <a href="#">About Us </a></p>
+                    <p> <a href="#">Delivery information </a></p>
+                    <p> <a href="#">Privacy Policy </a></p>
+                    <p> <a href="#">Terms & Condutions </a></p>
+                    <p> <a href="#">FAQ </a> </p>
+                </div>
+
+                <div class=" col-6 col-md-2 mt-4" data-aos="fade-up">
+                    <h3 class="fw800"> Account </h3>
+                    <p class="mt-4 "> <a href="#">Sign In </a> </p>
+                    <p> <a href="#">View Cart </a></p>
+                    <p> <a href="#">My Wishlist </a></p>
+                    <p> <a href="#">Track My Order </a></p>
+                    <p> <a href="#">Help Ticket </a></p>
+                    <p> <a href="#">shipping Details </a></p>
+                    <p> <a href="#">Compare products </a></p>
+                </div>
+
+                <div class=" col-6 col-md-2 mt-4" data-aos="fade-up">
+                    <h3 class="fw800">Corporate </h3>
+                    <p class="mt-4"> <a href="#">Become a Marchant </a> </p>
+                    <p> <a href="#">Become a Rider </a></p>
+                    <p> <a href="#">Foodeliver Business </a></p>
+                    <p> <a href="#">Fooddeliver Careers </a></p>
+                    <p> <a href="#">Our Suppliers </a></p>
+                    <p> <a href="#">Accessbility </a></p>
+                    <p> <a href="#">Promotions </a></p>
+                </div>
+
+                <div class=" col-6 col-md-3 mt-4" data-aos="fade-left">
+                    <h3 class="fw800">Adderss</h3>
+                    <p class="mt-4">Linsted Fram,Listed lane,Headley, GU35 8SD, UK</p>
+                    <p>0207 096 8420</p>
+                    <p>info@famooshed.com</p>
+                    <p>10.00-1800. Mon-Set</p>
+                </div>
+
+
+                <div class=" col-6 col-md-3 mt-3">
+                    <h2 class="fw800"> Get Our App From</h2>
+                    <div class="app-store-img mt-3">
+                        <img src="assets/images/App-store.png" alt="appstore" width=" 65%">
+                    </div>
+
+                    <div class="google-app-icon mt-3">
+                        <img src="assets/images/Google-play.jpeg" alt="googlestore" width="65%">
+                    </div>
+                </div>
+
+                <div class=" col-6 col-md-3 mt-3">
+                    <h2 class="fw800">Scan OR Code</h2>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlj115eigssHkIJ4oGvHhiGH6nQX-VhX_y0Q&s"
+                        width="30%" class="mt-2 scanner-1">
+                </div>
+
+                <div class="footer-end d-flex flex-column flex-md-row align-items-center justify-content-between mt-5">
+
+
+                    <div class="footer-text">
+                        <p>© 2023, Foodeliver - Sustainable Food To Your Door. All rights reserved</p>
+                    </div>
+
+                    <div class="icons-visa">
+                        <p class="mb-0 me-2">Secured Payment Gateways</p>
+                        <img src="assets/images/visa.jpeg" alt="Visa">
+                        <img src="assets/images/payment.png" alt="Payment">
+                        <img src="assets/images/mastercard.jpeg" alt="card">
+                        <img src="assets/images/window.jpeg" alt="card">
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+        </div>
+        </div>
+        </div>
+    </footer>
+    <!-- End  Footer -->
+
+
+    <!-- scroll  -->
+
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- end scroll top -->
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+
+    AOS.init({
+        duration: 1000,
+        once: false,
+        offset: 100,
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // 1. Select all elements with the animation class
+        const targets = document.querySelectorAll('.wipe-hover-effect');
+
+        targets.forEach(element => {
+            const text = element.innerText;
+            const words = text.split(' ');
+
+            element.innerHTML = '';
+            words.forEach((word, index) => {
+                const span = document.createElement('span');
+                span.textContent = word;
+                span.style.setProperty('--i', index);
+                element.appendChild(span);
+
+                element.appendChild(document.createTextNode(' '));
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.8 });
+        targets.forEach(el => observer.observe(el));
+    });
+
+
+    // preloder code ///
+    // Wait for the entire window (images + scripts) to load
+    window.addEventListener("load", function () {
+        const preloader = document.getElementById("preloader");
+
+        // Thoda sa delay dete hain taaki smooth lage (0.5 seconds)
+        setTimeout(function () {
+            preloader.classList.add("preloader-hide");
+        }, 500);
+    });
+
+
+
+
+    //// scroll top  ////
+
+
+    // 1. Button ko select karein
+    let mybutton = document.getElementById("scrollTopBtn");
+
+    // 2. Window scroll hone par function chalayein
+    window.onscroll = function () {
+        scrollFunction();
+    };
+
+    function scrollFunction() {
+        // Agar user 300px se zyada neeche scroll kare, to button dikhao
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            mybutton.classList.add("show"); // CSS class add hogi
+            mybutton.style.display = "block"; // Ensure display is block
+        } else {
+            mybutton.classList.remove("show"); // CSS class remove hogi
+            // Thoda delay taaki animation complete ho sake
+            setTimeout(() => {
+                if (!mybutton.classList.contains("show")) {
+                    mybutton.style.display = "none";
+                }
+            }, 300);
+        }
+    }
+
+    // 3. Click karne par upar le jayein (Smoothly)
+    mybutton.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth" // Jhatke se nahi, araam se jayega
+        });
+    });
+</script>

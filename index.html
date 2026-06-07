@@ -1,0 +1,617 @@
+<head>
+  <title>Foodeliver</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS (ONLY ONCE) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Custom CSS (ALWAYS LAST) -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+</head>
+
+</head>
+<body>
+
+  <!-- ================= -->
+    <!--Preloder  -->
+  <!-- ================= -->
+
+
+  <div id="preloader">
+    <div class="loader-content">
+        <i class="fas fa-utensils fa-3x text-success mb-3 animate-bounce"></i>
+        <h2 class="fw-bold text-dark">Foodeliver</h2>
+        <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+
+  
+  <!-- ================= -->
+    <!-- End Preloder  -->
+  <!-- ================= -->
+
+    <header class="header">
+    <nav class="navbar navbar-expand-lg fixed-top ">
+        <div class="container">
+            
+            <a class="navbar-brand" href="#">
+                  <img src="assets/images/logo.jpeg" alt="Logo" width="170px">
+            </a>
+
+            <button class="navbar-toggler border-0 d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+               <span class="navbar-toggler-icon"></span>
+          </button>
+
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title fw-bold text-success" id="offcanvasNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+
+                <div class="offcanvas-body">
+                    
+                    <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link active " href="./index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="./about.html">About</a>
+                        </li>
+                        
+                        <li class="nav-item dropdown">
+                                <a class="nav-link  d-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown">
+                                    Categories 
+                                    <i class="ri-arrow-down-s-line category-arrow"></i>
+                                </a>
+                                <ul class="dropdown-menu border-0 shadow-sm">
+                                    <li><a class="dropdown-item" href="./food.html">Food</a></li>
+                                    <li><a class="dropdown-item" href="./vegetables.html">Vegetables</a></li>
+                                </ul>
+                            </li>
+
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="./blog.html">Blog</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="./contact.html">Contact</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center justify-content-center mobile-actions ">
+                        
+                        <div class="icon-group " >
+                            <a href="./cart.html" class="text-decoration-none ">
+                                <i class="fas fa-shopping-bag "></i>
+                                <span class="badge-count">5</span>
+                            </a>
+                            <a href="#"><i class="far fa-user"></i></a>
+                        </div>
+
+                        <a href="./partner.html" class="btn-1 ms-lg-3">Partner With Us</a>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </nav>
+    </header>
+    <!-- End header -->
+
+
+    <main>
+
+      <!-- Hero section -->
+  <section class="hero">
+  <div class="container text-center">
+    <h1  class=" fw600 dgr wipe-hover-effect">
+      Locally Produced <br>
+      Delivered Direct To <br>
+      Your Door
+    </h1>
+
+    <p class= " mt-3 " data-aos="fade-up" data-aos-delay="200">
+      Morbi augue ut dignissim ut nunc sed ipsum sit. 
+      Quam diam molestie et arcu <br> eget sed condimentum at.Nisl ut blandit metus neque sed donec.
+    </p>
+
+
+  <div class="box-border mt-3">
+   <i class="ri-map-pin-line fs20"></i> <input type="text" placeholder="Enter address to find nearby shops">
+   <a href="./contact.html">
+    <button class="btn-1 " data-aos="zoom-in" data-aos-delay="400">Shop Now</button>
+   </a>
+  </div>
+
+  </div>
+
+  <!-- Bottom Image -->
+  <div class="hero-image"></div>
+</section>
+
+<section class="who-we-are-section">
+    <div class="container">
+        <div class="row align-items-center">
+            
+            <div class="col-lg-6 col-md-12 pe-lg-5 mb-4 mb-lg-0">
+                <h2 class="section-title fw800 wipe-hover-effect">Who We Are & <br> What We Do</h2>
+                <p class="section-desc">
+                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint, vel!
+                </p>
+
+                <div class="feature-card active " data-aos="fade-right" onclick="showTab(1, this)">
+                    <div class="icon-circle">
+                        <i class="fa-solid fa-apple-whole"></i>
+                    </div>
+                    <div class="card-content">
+                        <h5>Real Product 1</h5>
+                        <p>Fresh apples directly from the farm.</p>
+                    </div>
+                    <div class="arrow-btn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-right" onclick="showTab(2, this)">
+                    <div class="icon-circle">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+                    <div class="card-content">
+                        <h5>Real Product 2</h5>
+                        <p>Vegetable basket packaging process.</p>
+                    </div>
+                    <div class="arrow-btn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-right" onclick="showTab(3, this)">
+                    <div class="icon-circle">
+                        <i class="fa-solid fa-carrot"></i>
+                    </div>
+                    <div class="card-content">
+                        <h5>Real Product 3</h5>
+                        <p>Delivery to your doorstep fast.</p>
+                    </div>
+                    <div class="arrow-btn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-6 col-md-12 mt-5 pt-5 mb" data-aos="fade-left">
+                <div class="image-wrapper">
+                    
+                    <img id="img-1" src="https://img.freepik.com/free-photo/grapes-strawberries-pineapple-kiwi-apricot-banana-whole-pineapple_23-2147968680.jpg?semt=ais_user_personalization&w=740&q=80" class="tab-image active" alt="Image 1">
+                    
+                    <img id="img-2" src="https://images.unsplash.com/photo-1607349913338-fca6f7fc42d0?w=1000&q=80" class="tab-image" alt="Image 2">
+                    
+                    <img id="img-3" src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000&q=80" class="tab-image" alt="Image 3">
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- End hero section -->
+
+   <section class="bg-color pb-5">
+    <div class="container mt-5 pt-5 pb-5 mvv">
+        <div class="row pt-5">
+            <div class="col-md-6 ">
+                <h2 class=" fw800 section-title wipe-hover-effect" > We Always Provide <br> You The Best in Town </h2>
+            </div>
+            <div class="col-md-6 mt-4" data-aos="fade-left">
+               <span class="mt-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit adipisci debitis autem veniam velit cumque animi. Quidem deserunt harum sint!Odit adipisci debitis autem veniam velit cumque animi. Quidem deserunt harum sint! </span>
+            </div>
+
+            <div class="col-md-12" data-aos="fade-up">
+              <div class="image-1">
+                <img src="assets/images/shoping-img.jpeg" alt="" width="100%" class="w-100%">
+              </div>
+            </div>
+
+            <div class="col-md-3 mt-4 pt-5">
+                <a href="./partner.html" class="btn-1 btn mt-3" data-aos="zoom-in" data-aos-delay="400">Partner With Us</a>
+            </div>
+
+            <div class="col-md-9 border-1 mt-5 "  data-aos="fade-up">
+                <div class="row mt-4 pb-3" >
+                    <div class=" col-6 col-md-4">
+                    <h2 class="fw800"><span class="gr">5 + </span> Years <br> Experience</h2>
+                    </div>
+
+                    <div class=" col-6 col-md-4">
+                    <h2 class="fw800" ><span class="gr">100 +</span> young  <br> Riders</h2>
+                    </div>
+
+                    <div class=" col-6 col-md-4">
+                    <h2 class="fw800" ><span class="gr">5k +</span> Regular <br> Customers</h2>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+   </section>
+   <!-- end  section -->
+
+
+
+   <!-- market section  -->
+   <section class="market">
+  <div class="container pt-5">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="content-bg mt-5">
+          <div class="row align-items-center">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-md-7 " >
+              <h1 class="title mt-3"  data-aos="fade-right">
+                Stay Home & Get All <br>
+                Your Essentials From <br>
+                Our Market!
+              </h1>
+
+              <p class="light">
+                Download the app now From App store or Google Play
+              </p>
+
+              <div class="row" data-aos="fade-up">
+                <div class=" col-6 col-md-3">
+                  <img src="assets/images/App-store.png" width="100%" class="appstore">
+                </div>
+
+                <div class= "col-6 col-md-3">
+                  <img src="assets/images/Google-play.jpeg" width="100%" class="gooleapp">
+                </div>
+
+                <div class=" col-6 col-md-3 scanner-img ">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlj115eigssHkIJ4oGvHhiGH6nQX-VhX_y0Q&s"
+                       width="100%" class="scanner">
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT IMAGE -->
+            <div class="col-md-5 text-end" data-aos="fade-left">
+              <img src="assets/images/man-img.jpeg" width="100%"  class="Vegetable">
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+       <!-- End 4rd section  -->
+
+      <section class="foods position-relative">
+  <div class="container mt-5 pt-5 pb-5 position-relative tv">
+
+    <div class="row align-items-center">
+
+      <!-- LEFT CONTENT -->
+      <div class="col-md-6 mt-5 pt-5 p-5 mv">
+        <div class="contant-fruits ms-5">
+          <h2 class="fw800 section-title wipe-hover-effect">Organic <br> Fresh Foods</h2>
+
+          <p class="fw500" data-aos="fade-up">
+            Morbi augue ut dignissim ut nunc sed ispam sit.
+            Quam diam molestie quam et arcu sed condimentum at.
+            Nisl ut blandi metus neque sed donec.
+          </p>
+
+          <div class="d-flex gap-5 mt-4" data-aos="fade-up">
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+          </div>
+
+          <div class="d-flex gap-5 mt-3" data-aos="fade-up">
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+          </div>
+
+          <div class="d-flex gap-5 mt-3" data-aos="fade-up">
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div class="col-md-6">
+        <div class="right-side-img" data-aos="fade-left">
+          <img src="assets/images/fruits-right.jpeg" alt="Fruits" class="img-fluid">
+        </div>
+      </div>
+
+      <!-- LEFT IMAGE -->
+      <div class="col-md-6">
+        <div class="left-side-img" data-aos="fade-right">
+          <img src="assets/images/fruits-left.jpeg" alt="Fruits" class="img-fluid">
+        </div>
+      </div>
+
+      <!-- RIGHT CONTENT -->
+      <div class="col-md-6 mt-5 pt-5 p-5 mv ">
+        <div class="contant-fruits ms-5">
+          <h2 class="fw800 section-title wipe-hover-effect ">More Than <br> 50 Products</h2>
+
+          <p class="fw500" data-aos="fade-up">
+            Morbi augue ut dignissim ut nunc sed ispam sit.
+            Quam diam molestie quam et arcu sed condimentum at.
+            Nisl ut blandi metus neque sed donec.
+          </p>
+
+          <div class="d-flex gap-5 mt-4" data-aos="fade-up">
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+          </div>
+
+          <div class="d-flex gap-5 mt-3" data-aos="fade-up">
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+          </div>
+
+          <div class="d-flex gap-5 mt-3" data-aos="fade-up">
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+            <h5 class="fw800 dgr"><i class="fa-solid fa-circle-check"></i> Real Product</h5>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CENTER BUTTON (ROW KE BAHAR) -->
+    <div class="center-button">
+      <a href="./contact.html" class="center-btn btn" data-aos="zoom-in" data-aos-delay="400">Shop Now</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- end section -->
+
+
+
+       <!--Town Section  -->
+       <section class="town mt-5 pt-5 mb">
+        <div class="container pt-5  ">
+          <div class="row justify-content-center">
+            <div class="town-title text-center" data-aos="fade-up">
+              <h2 class="section-title fw800 ltgr " > We Always Provide <br> You The Best In Town  </h2>
+                <p class="fw500 ltgr">Morbi augue ut dignissim ut nunc sed ispam sit .Quam  diam molestie quam  et arcu sed  condimentum at. <br> Nisl ut blandi metus neque  sed donec.</p>
+            </div>
+
+
+            <div class="col-12 col-md-4 col-lg-3 text-center mt-5" data-aos="fade-right">
+              <div class="content-body">
+                <div class="icon">
+                <img src="assets/images/deal.png" >
+                </div>
+              <h2 class="fw800 dgr mt-5">Great Dialy Deal</h2>
+              <p>Accumsan egestas dignissim vilputate ante. Id commodo habitasse amet nisl.</p>
+              </div>
+            </div>
+
+             <div class="col-12 col-md-4 col-lg-3 text-center mt-5" data-aos="fade-up">
+              <div class="content-body">
+                <div class="icon">
+                <img src="assets/images/route.png" >
+                </div>
+              <h2 class="fw800 dgr mt-5">Free Delivery</h2>
+              <p>Accumsan egestas dignissim vilputate ante. Id commodo habitasse amet nisl.</p>
+              </div>
+            </div>
+
+             <div class="col-12 col-md-4 col-lg-3 text-center mt-5" data-aos="fade-left">
+              <div class="content-body">
+                <div class="icon">
+                <img src="assets/images/discount.png" >
+                </div>
+              <h2 class="fw800 dgr mt-5">Best Prices Ever</h2>
+              <p>Accumsan egestas dignissim vilputate ante. Id commodo habitasse amet nisl.</p>
+              </div>
+            </div>
+
+
+            </div>
+          </div>
+        </div>
+
+       </section>
+       <!-- End Town Section  -->
+
+
+
+       <!-- Work section -->
+        <section class="work mt-5">
+          <div class="container">
+
+             <h2 class="fw800 text-center section-title wipe-hover-effect ">Let's Work Together As <br> Partner Or As Rider</h2>
+              <p class=" text-center"  data-aos="fade-up">Morbi augue ut dignissim ut nunc sed ispam sit .Quam  diam molestie quam  et  arcu sed  condimentum at. <br> Nisl ut blandi metus neque  sed donec.</p>
+
+              <div class="row">
+
+                <div class="col-md-6 p-5 pd">
+                  <div class="work-img">
+                    <img src="assets/images/Parter.jpg" alt="" width="100%" data-aos="fade-right">
+                    <h2 class="fw800 dgr mt-3 ms-2" data-aos="fade-up">Partner With Us</h2>
+                    <p class="dgr ms-2 " data-aos="fade-up">Morbi augue ut dignissim ut nunc sed ispam sit .Quam  <br> diam molestie quam  et  arcu sed  condimentum at.</p>
+                <a href="#" class="btn-1 btn mt-2 ms-2 fw600" data-aos="zoom-in" data-aos-delay="400">Get Started</a>
+                  </div>
+                </div>
+
+               <div class="col-md-6 p-5 pd">
+                  <div class="work-img">
+                    <img src="assets/images/delvery.jpg" alt="" width="100%" data-aos="fade-left">
+                    <h2 class="fw800 dgr mt-3 ms-2" data-aos="fade-up">Ride With Us</h2>
+                    <p class="dgr ms-2 " data-aos="fade-up">Morbi augue ut dignissim ut nunc sed ispam sit .Quam  <br> diam molestie quam  et  arcu sed  condimentum at.</p>
+                <a href="#" class="btn-1 btn mt-2 ms-2 fw600" data-aos="zoom-in" data-aos-delay="400">Get Started</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+        </section>
+       <!-- End  Work section -->
+
+
+ <!-- scroll  -->
+<button onclick="topFunction()" id="scrollTopBtn" title="Go to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- end scroll top -->
+
+
+
+     </main>
+
+
+
+    <!-- Footer -->
+     <footer class="mt-5 pt-5">
+     <div class="container ">
+      <div class="row">
+
+        <div class="  col-md-3 tc" data-aos="fade-right" >
+          <div class="footer-logo">
+            <img src="assets/images/footer-logo.png" alt="" width="90%">
+          </div>
+        <p class="mt-3">Morbi augue ut dignissim ut nunc sed ispam sit .Quam   diam molestie quam  et  arcu sed  condimentum at.</p>
+        <h3 class="fw800">Follow Us</h3>
+        <div class="footer-icons mt-3">
+          <i class="ri-facebook-fill"></i>
+          <i class="ri-twitter-fill ms-3"></i>
+          <i class="ri-instagram-fill ms-3"></i>
+        </div>
+        </div>
+
+        <div class=" col-6 col-md-2 mt-4" data-aos="fade-up">
+          <h3 class="fw800">Company  </h3>
+          <p class="mt-4"> <a href="#">About Us </a></p>
+          <p> <a href="#">Delivery information </a></p>
+          <p> <a href="#">Privacy Policy </a></p>
+          <p> <a href="#">Terms & Condutions </a></p>
+          <p> <a href="#">FAQ </a> </p>
+        </div>
+
+        <div class=" col-6 col-md-2 mt-4" data-aos="fade-up">
+          <h3 class="fw800"> Account </h3>
+          <p  class="mt-4 "> <a href="#">Sign In </a> </p>
+          <p> <a href="#">View Cart </a></p>
+          <p> <a href="#">My Wishlist </a></p>
+          <p> <a href="#">Track My Order </a></p>
+          <p>  <a href="#">Help Ticket </a></p>
+          <p> <a href="#">shipping Details </a></p>
+          <p> <a href="#">Compare products </a></p>
+        </div>
+
+        <div class=" col-6 col-md-2 mt-4" data-aos="fade-up">
+          <h3 class="fw800">Corporate  </h3>
+          <p  class="mt-4"> <a href="#">Become  a Marchant </a> </p>
+          <p> <a href="#">Become a Rider </a></p>
+          <p> <a href="#">Foodeliver Business </a></p>
+          <p> <a href="#">Fooddeliver Careers  </a></p>
+          <p> <a href="#">Our Suppliers </a></p>
+          <p> <a href="#">Accessbility </a></p>
+          <p> <a href="#">Promotions </a></p>
+        </div>
+
+        <div class=" col-6 col-md-3 mt-4" data-aos="fade-left">
+          <h3 class="fw800">Adderss</h3>
+          <p  class="mt-4">Linsted Fram,Listed lane,Headley, GU35 8SD, UK</p>
+          <p> ph: +91 0207 096 8420</p>
+          <p>info@famooshed.com</p>
+          <p>10.00-1800. Mon-Set</p>
+        </div>
+
+
+        <div class=" col-6 col-md-3 mt-3" >
+          <h2 class="fw800"> Get Our App From</h2>
+          <div class="app-store-img mt-3" >
+            <img src="assets/images/App-store.png" alt="appstore" width=" 65%">
+          </div>
+
+          <div class="google-app-icon mt-3" >
+            <img src="assets/images/Google-play.jpeg" alt="googlestore" width="65%">
+          </div>
+        </div>
+
+        <div class=" col-6 col-md-3 mt-3" >
+          <h2 class="fw800">Scan OR Code</h2>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlj115eigssHkIJ4oGvHhiGH6nQX-VhX_y0Q&s"
+                       width="30%" class="mt-2 scanner-1" >
+        </div>
+        
+    <div class="footer-end d-flex flex-column flex-md-row align-items-center justify-content-between mt-5">
+
+  
+  <div class="footer-text">
+    <p>© 2023, Foodeliver - Sustainable Food To Your Door. All rights reserved</p>
+  </div>
+
+  <div class="icons-visa">
+    <p class="mb-0 me-2">Secured Payment Gateways</p>
+    <img src="assets/images/visa.jpeg" alt="Visa" >
+    <img src="assets/images/payment.png" alt="Payment" >
+    <img src="assets/images/mastercard.jpeg" alt="card">
+    <img src="assets/images/window.jpeg" alt="card" >
+  </div>
+
+</div>
+
+
+          </div>
+        </div>
+        </div>
+      </div>
+     </div>
+     </footer>
+    <!-- End  Footer -->
+
+     
+
+
+  
+
+
+</body>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- bootstap script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="assets/js/main.js"></script>
+
+</html>
+
+
